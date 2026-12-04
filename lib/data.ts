@@ -973,6 +973,87 @@ export type NewsPost = {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: "provjera-punoljetnosti-e-gradani-webshop",
+    title: "Prodajete alkohol ili energetska pića online? Provjera punoljetnosti preko e-Građana je obvezna",
+    excerpt:
+      "Od 15.09.2026. webshopovi koji prodaju alkoholna pića, pića koja sadrže alkohol i energetska pića moraju provjeriti punoljetnost kupca preko sustava e-Građani. Kazne su od 5.000 €. Što kaže zakon, kako izgleda postupak i kako to rješavamo za WooCommerce.",
+    date: "2026-12-04",
+    content: [
+      "Izmjenama Zakona o trgovini (NN 59/2026) uveden je novi članak 11.a. Prema njemu svaki trgovac i svaka internetska platforma koja putem interneta prodaje alkoholna pića, pića koja sadrže alkohol ili energetska pića mora kupcu provjeriti punoljetnost preko državnog sustava e-Građani. Zakon je stupio na snagu 17.06.2026., a za prilagodbu je bilo 90 dana, pa obveza vrijedi od 15.09.2026.",
+      { type: "h2", text: "Što zakon traži" },
+      {
+        type: "ul",
+        items: [
+          "Tehničko rješenje u vlastitom webshopu: kupac pri kupnji dokazuje punoljetnost preko sustava e-Građani. Upitnik „Imate li 18 godina?” ili skočni prozor više nije dovoljan.",
+          "Upis u evidenciju Ministarstva gospodarstva: zahtjev se šalje elektronički, s nazivom tvrtke, matičnim brojem i OIB-om.",
+          "Uskraćivanje prodaje: ako kupac odbije provjeru, trgovac mu ne smije prodati ta pića.",
+          "Zaštita podataka: podaci iz provjere smiju se koristiti samo za tu provjeru u tom trenutku.",
+          "Energetska pića: od izmjene zakona ne smiju se prodavati osobama mlađim od 18 godina ni u fizičkoj trgovini.",
+        ],
+      },
+      { type: "h2", text: "Kazne" },
+      "Za prodaju putem interneta bez tehničkog rješenja, bez upisa u evidenciju ili bez uskraćivanja prodaje nakon odbijene provjere zakon (čl. 70.a) propisuje:",
+      {
+        type: "ul",
+        items: [
+          "pravna osoba: od 5.000,00 do 39.810,00 €",
+          "odgovorna osoba u pravnoj osobi: od 2.000,00 do 6.630,00 €",
+          "obrtnik i osoba koja obavlja samostalnu djelatnost: od 5.000,00 do 13.270,00 €",
+        ],
+      },
+      { type: "h2", text: "Kako provjera izgleda za kupca" },
+      {
+        type: "ul",
+        items: [
+          "Kupac u košarici ili na blagajni klikne „Potvrdi dob putem e-Građana”.",
+          "Otvori se državni sustav, a kupac potvrdi dob u aplikaciji m-Građani na mobitelu.",
+          "Webshop dobije samo odgovor DA ili NE. Ime, OIB i datum rođenja kupca trgovac ne vidi i ne sprema.",
+          "Nakon potvrde kupac se vraća na blagajnu i dovršava narudžbu kao i inače.",
+        ],
+      },
+      { type: "h2", text: "Kako do pristupa e-Građanima" },
+      {
+        type: "ul",
+        items: [
+          "Zahtjev za upis šalje se Ministarstvu gospodarstva na evidencija-trgovci@mingo.hr: naziv tvrtke, matični broj, OIB, naziv webshopa kako će se prikazati u m-Građanima, povratne adrese (redirect URI) i e-mail za pristupne podatke.",
+          "Ministarstvo zahtjeve jednom tjedno, petkom, prosljeđuje Ministarstvu pravosuđa, uprave i digitalne transformacije, koje dodjeljuje client_id te testne i produkcijske adrese sustava.",
+          "Webshop prijavljuje jednog testera, integracija se isproba u testnoj inačici m-Građana, a nakon potvrde o završenom testiranju prelazi se u produkciju.",
+        ],
+      },
+      { type: "h2", text: "Naše rješenje za WooCommerce" },
+      "Za webshop klijenta koji prodaje vino i rakiju napravili smo vlastiti WordPress/WooCommerce dodatak, izrađen točno prema službenoj tehničkoj uputi Ministarstva. Sada ga nudimo i ostalim trgovinama:",
+      {
+        type: "ul",
+        items: [
+          "službeni postupak e-Građana (OpenID Connect s PKCE zaštitom) i provjera potpisa svakog odgovora",
+          "provjera samo za proizvode 18+, odabrane po kategoriji ili pojedinačno, pa ostali kupci kupuju bez dodatnog koraka",
+          "obavijest na proizvodu, okvir u košarici i na blagajni, a narudžba bez potvrde blokira se i na serveru",
+          "radi s klasičnom i s blokovskom košaricom i blagajnom, i za kupnju bez korisničkog računa",
+          "hrvatski, engleski i njemački",
+          "ne sprema osobne podatke kupca, samo potvrdu da je provjera prošla",
+        ],
+      },
+      "Uz dodatak pomažemo sa zahtjevom za upis u evidenciju, s podešavanjem i s testiranjem u testnoj inačici m-Građana. Cijena je 150,00 € jednokratno.",
+      {
+        type: "note",
+        text: "Ako webshop ne radi na WooCommerceu, provjeru možemo ugraditi i u drugi sustav ili u webshop izrađen po mjeri. Javite nam se i dogovorit ćemo rješenje.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Zakon o izmjenama i dopunama Zakona o trgovini (NN 59/2026)", href: "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_06_59_729.html" },
+          { label: "Naši proizvodi", href: "/proizvodi", note: "WooCommerce provjera punoljetnosti" },
+        ],
+      },
+      {
+        type: "cta",
+        text: "Prodajete alkohol ili energetska pića online, a provjeru još nemate? Naručite dodatak i mi ćemo ga postaviti i povezati s e-Građanima.",
+        label: "Naruči provjeru punoljetnosti",
+        href: "/narudzba?proizvod=woocommerce-provjera-punoljetnosti",
+      },
+    ],
+  },
+  {
     slug: "puls-nas-novi-proizvod",
     title: "Puls: tko vam je sada na stranici, i kako mu odmah odgovoriti",
     excerpt:

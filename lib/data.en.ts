@@ -896,6 +896,87 @@ export const hostingPlans: HostingPlan[] = [
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: "provjera-punoljetnosti-e-gradani-webshop",
+    title: "Selling alcohol or energy drinks online in Croatia? Age verification via e-Građani is mandatory",
+    excerpt:
+      "Since 15 September 2026, Croatian webshops selling alcoholic and energy drinks must verify the buyer's age through the state e-Građani system. Fines start at €5,000. What the law says, how the process works and how we solve it for WooCommerce.",
+    date: "2026-12-04",
+    content: [
+      "The amendments to the Croatian Trade Act (Official Gazette 59/2026) introduced a new Article 11.a. Every trader and online platform selling alcoholic drinks, drinks containing alcohol or energy drinks over the internet must verify the buyer's age through the state e-Građani system. The law entered into force on 17 June 2026 with a 90-day transition period, so the obligation applies from 15 September 2026.",
+      { type: "h2", text: "What the law requires" },
+      {
+        type: "ul",
+        items: [
+          "A technical solution in your own webshop: at purchase, the buyer proves they are of age through e-Građani. An “Are you 18?” question or pop-up is no longer enough.",
+          "Registration with the Ministry of Economy: the request is sent electronically with the company name, registration number and OIB.",
+          "Refusing the sale: if the buyer declines the check, the shop must not sell them these drinks.",
+          "Data protection: data from the check may only be used for that check at that moment.",
+          "Energy drinks: since the amendment, they may not be sold to anyone under 18 in physical shops either.",
+        ],
+      },
+      { type: "h2", text: "Fines" },
+      "For selling online without the technical solution, without registration, or without refusing the sale after a declined check, the law (Art. 70.a) sets:",
+      {
+        type: "ul",
+        items: [
+          "legal entity: €5,000.00 to €39,810.00",
+          "responsible person within the legal entity: €2,000.00 to €6,630.00",
+          "sole trader or self-employed person: €5,000.00 to €13,270.00",
+        ],
+      },
+      { type: "h2", text: "What the buyer sees" },
+      {
+        type: "ul",
+        items: [
+          "In the cart or at checkout, the buyer clicks “Verify age via e-Građani”.",
+          "The state system opens and the buyer confirms their age in the m-Građani app on their phone.",
+          "The webshop receives only YES or NO. The shop never sees or stores the buyer's name, OIB or date of birth.",
+          "After confirming, the buyer returns to checkout and completes the order as usual.",
+        ],
+      },
+      { type: "h2", text: "How to get access to e-Građani" },
+      {
+        type: "ul",
+        items: [
+          "Send the registration request to the Ministry of Economy at evidencija-trgovci@mingo.hr: company name, registration number, OIB, the shop name shown in m-Građani, redirect URIs and an e-mail address for the credentials.",
+          "Once a week, on Fridays, the Ministry forwards requests to the Ministry of Justice, Administration and Digital Transformation, which issues the client_id and the test and production endpoints.",
+          "The shop registers one tester, the integration is tested in the test version of m-Građani, and after confirming that testing is complete it goes live.",
+        ],
+      },
+      { type: "h2", text: "Our WooCommerce solution" },
+      "For a client's webshop selling wine and brandy we built our own WordPress/WooCommerce plugin, following the official technical guide of the Ministry exactly. We now offer it to other shops as well:",
+      {
+        type: "ul",
+        items: [
+          "the official e-Građani flow (OpenID Connect with PKCE) with signature validation of every response",
+          "verification only for 18+ products, selected by category or individually, so other buyers check out without an extra step",
+          "notice on the product page, a box in the cart and at checkout, and orders without verification are also blocked on the server",
+          "works with both the classic and the block-based cart and checkout, including guest checkout",
+          "Croatian, English and German",
+          "stores no personal data, only the confirmation that the check passed",
+        ],
+      },
+      "Along with the plugin, we help with the registration request, the setup and testing in the test version of m-Građani. The price is €150.00, one-time.",
+      {
+        type: "note",
+        text: "If your webshop does not run on WooCommerce, we can build the verification into another platform or a custom webshop. Get in touch and we will agree on a solution.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Act amending the Trade Act (Official Gazette 59/2026, in Croatian)", href: "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_06_59_729.html" },
+          { label: "Our products", href: "/en/proizvodi", note: "WooCommerce age verification" },
+        ],
+      },
+      {
+        type: "cta",
+        text: "Selling alcohol or energy drinks online without age verification yet? Order the plugin and we will install it and connect it to e-Građani.",
+        label: "Order age verification",
+        href: "/en/narudzba?proizvod=woocommerce-provjera-punoljetnosti",
+      },
+    ],
+  },
+  {
     slug: "puls-nas-novi-proizvod",
     title: "Puls: see who is on your website right now, and reply instantly",
     excerpt:
