@@ -39,7 +39,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Puls Analytics", desc: "Live visitors, analytics, push alerts", price: "free", href: "/en/proizvodi" },
       { label: "Puls Pro", desc: "Analytics + chat with visitors", price: "€9 / mo", href: "/en/proizvodi" },
-      { label: "Try Puls PRO free for 14 days", href: "/en/kontakt", highlight: true },
+      { label: "Try Puls PRO free for 14 days", href: "/en/narudzba?proizvod=puls-pro", highlight: true },
       { label: "Log in to Puls", href: "https://puls.on-click.hr", external: true },
     ],
   },
