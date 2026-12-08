@@ -16,7 +16,9 @@ export const prodavatelj = {
 export type Stavka = { slug: string; title: string; price: string; napomena: string };
 
 /** Naručiti se može proizvod s fiksnom jednokratnom cijenom (ne pretplata "/ mj", ne "Na upit", ne besplatni download). */
+/** Pretplate (npr. Puls Pro) mogu se naručiti ako imaju orderPrice: naruči se godina unaprijed. */
 export function mozeNaruciti(p: Product): boolean {
+  if (p.orderPrice) return true;
   return /\d/.test(p.price) && !p.price.includes("/") && !p.downloadUrl;
 }
 
@@ -31,7 +33,7 @@ export function stavkeZaNarudzbu(
 ): Stavka[] {
   const en = locale === "en";
   return [
-    ...products.filter(mozeNaruciti).map((p) => ({ slug: p.slug, title: p.title, price: p.price, napomena: en ? "One-time price." : "Jednokratna cijena." })),
+    ...products.filter(mozeNaruciti).map((p) => ({ slug: p.slug, title: p.title, price: p.orderPrice ?? p.price, napomena: p.orderNote ?? (en ? "One-time price." : "Jednokratna cijena.") })),
     ...hosting.map((h) => ({ slug: h.slug, title: (en ? "Web hosting " : "Web hosting ") + h.name, price: h.price, napomena: en ? "Hosting for 12 months." : "Hosting na 12 mjeseci." })),
     ...odrzavanje.filter((o) => o.slug).map((o) => ({ slug: o.slug as string, title: o.name, price: o.price, napomena: en ? "Maintenance for 12 months." : "Održavanje na 12 mjeseci." })),
   ];

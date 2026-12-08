@@ -33,7 +33,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Puls Statistika", desc: "Posjetitelji uživo, statistika, push obavijesti", price: "besplatno", href: "/proizvodi" },
       { label: "Puls Pro", desc: "Statistika + chat s posjetiteljima", price: "9 € / mj", href: "/proizvodi" },
-      { label: "Isprobaj 14 dana besplatno", href: "/kontakt", highlight: true },
+      { label: "Isprobaj PRO verziju besplatno", href: "/kontakt", highlight: true },
       { label: "Prijava u Puls", href: "https://puls.on-click.hr", external: true },
     ],
   },
@@ -688,6 +688,9 @@ export type Product = {
   demoUrl?: string;
   downloadUrl?: string;
   price: string;
+  /** Pretplata koja se naručuje uplatom: iznos i napomena na ponudi (npr. godišnje) */
+  orderPrice?: string;
+  orderNote?: string;
 };
 
 const corvuspayNote = [
@@ -737,6 +740,8 @@ export const products: Product[] = [
     note: pulsCjenik,
     demoUrl: "https://puls.on-click.hr",
     price: "9,00 € / mj",
+    orderPrice: "90,00 €",
+    orderNote: "Pretplata na 12 mjeseci za jednu web stranicu (9,00 € / mj, 90,00 € godišnje).",
   },
   {
     slug: "woocommerce-provjera-punoljetnosti",
