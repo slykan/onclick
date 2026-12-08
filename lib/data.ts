@@ -31,8 +31,8 @@ export const navItems: NavItem[] = [
     href: "/#puls",
     badge: "Novo",
     children: [
-      { label: "Puls Statistika", desc: "Posjetitelji uživo, statistika, push obavijesti", price: "9 € / mj", href: "/proizvodi" },
-      { label: "Puls Pro", desc: "Statistika + chat s posjetiteljima", price: "19 € / mj", href: "/proizvodi" },
+      { label: "Puls Statistika", desc: "Posjetitelji uživo, statistika, push obavijesti", price: "besplatno", href: "/proizvodi" },
+      { label: "Puls Pro", desc: "Statistika + chat s posjetiteljima", price: "9 € / mj", href: "/proizvodi" },
       { label: "Isprobaj 14 dana besplatno", href: "/kontakt", highlight: true },
       { label: "Prijava u Puls", href: "https://puls.on-click.hr", external: true },
     ],
@@ -697,8 +697,8 @@ const corvuspayNote = [
 /** Cjenik Pulsa, prikazuje se u opisu oba paketa */
 const pulsCjenik = [
   "Cjenik (po web stranici):",
-  "Puls Statistika: 9,00 € mjesečno ili 90,00 € godišnje",
-  "Puls Pro (statistika + chat): 19,00 € mjesečno ili 190,00 € godišnje",
+  "Puls Statistika: besplatno",
+  "Puls Pro (statistika + chat): 9,00 € mjesečno ili 90,00 € godišnje",
   "Godišnje plaćanje = dva mjeseca gratis.",
   "14 dana besplatne probe, bez obveze. Za naše klijente postavljanje je uključeno, za ostale jednokratno 50,00 €.",
 ];
@@ -719,7 +719,7 @@ export const products: Product[] = [
     ],
     note: pulsCjenik,
     demoUrl: "https://puls.on-click.hr",
-    price: "9,00 € / mj",
+    price: "besplatno",
   },
   {
     slug: "puls-pro",
@@ -736,7 +736,7 @@ export const products: Product[] = [
     ],
     note: pulsCjenik,
     demoUrl: "https://puls.on-click.hr",
-    price: "19,00 € / mj",
+    price: "9,00 € / mj",
   },
   {
     slug: "woocommerce-provjera-punoljetnosti",
@@ -1082,8 +1082,8 @@ export const newsPosts: NewsPost[] = [
       {
         type: "ul",
         items: [
-          "Puls Statistika: 9,00 € mjesečno ili 90,00 € godišnje po web stranici (uživo, statistika, izvori i referali, obavijesti).",
-          "Puls Pro: 19,00 € mjesečno ili 190,00 € godišnje po web stranici (sve iz Statistike + chat widget, slanje datoteka i obavijesti na e-mail).",
+          "Puls Statistika: besplatno, po web stranici (uživo, statistika, izvori i referali, obavijesti).",
+          "Puls Pro: 9,00 € mjesečno ili 90,00 € godišnje po web stranici (sve iz Statistike + chat widget, slanje datoteka i obavijesti na e-mail).",
           "14 dana besplatne probe, bez obveze. Godišnje plaćanje donosi dva mjeseca gratis.",
           "Za naše klijente postavljanje je uključeno, za ostale jednokratno 50,00 €.",
         ],

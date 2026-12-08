@@ -9,8 +9,8 @@ const copy = {
     title: "Znajte tko vam je sada na stranici.",
     lead: "Posjetitelji uživo, statistika bez kolačića i chat s posjetiteljima. Na webu i na mobitelu.",
     plans: [
-      { name: "Statistika", price: "9 € / mj" },
-      { name: "Pro + chat", price: "19 € / mj" },
+      { name: "Statistika", price: "besplatno" },
+      { name: "Pro + chat", price: "9 € / mj" },
     ],
     trial: "Isprobaj 14 dana besplatno",
     more: "Više o Pulsu",
@@ -24,8 +24,8 @@ const copy = {
     title: "Know who is on your website right now.",
     lead: "Live visitors, cookie-free analytics and chat with your visitors. On the web and on your phone.",
     plans: [
-      { name: "Analytics", price: "€9 / mo" },
-      { name: "Pro + chat", price: "€19 / mo" },
+      { name: "Analytics", price: "free" },
+      { name: "Pro + chat", price: "€9 / mo" },
     ],
     trial: "Try it free for 14 days",
     more: "More about Puls",

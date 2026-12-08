@@ -37,8 +37,8 @@ export const navItems: NavItem[] = [
     href: "/en#puls",
     badge: "New",
     children: [
-      { label: "Puls Analytics", desc: "Live visitors, analytics, push alerts", price: "€9 / mo", href: "/en/proizvodi" },
-      { label: "Puls Pro", desc: "Analytics + chat with visitors", price: "€19 / mo", href: "/en/proizvodi" },
+      { label: "Puls Analytics", desc: "Live visitors, analytics, push alerts", price: "free", href: "/en/proizvodi" },
+      { label: "Puls Pro", desc: "Analytics + chat with visitors", price: "€9 / mo", href: "/en/proizvodi" },
       { label: "Try it free for 14 days", href: "/en/kontakt", highlight: true },
       { label: "Log in to Puls", href: "https://puls.on-click.hr", external: true },
     ],
@@ -647,8 +647,8 @@ const corvuspayNote = [
 /** Puls pricing, shown in the description of both plans */
 const pulsPricing = [
   "Pricing (per website):",
-  "Puls Analytics: €9.00 per month or €90.00 per year",
-  "Puls Pro (analytics + chat): €19.00 per month or €190.00 per year",
+  "Puls Analytics: free",
+  "Puls Pro (analytics + chat): €9.00 per month or €90.00 per year",
   "Annual billing = two months free.",
   "14-day free trial, no obligation. Setup is included for our clients, €50.00 one-off for others.",
 ];
@@ -669,7 +669,7 @@ export const products: Product[] = [
     ],
     note: pulsPricing,
     demoUrl: "https://puls.on-click.hr",
-    price: "9,00 € / mo",
+    price: "free",
   },
   {
     slug: "puls-pro",
@@ -686,7 +686,7 @@ export const products: Product[] = [
     ],
     note: pulsPricing,
     demoUrl: "https://puls.on-click.hr",
-    price: "19,00 € / mo",
+    price: "9,00 € / mo",
   },
   {
     slug: "woocommerce-provjera-punoljetnosti",
@@ -1005,8 +1005,8 @@ export const newsPosts: NewsPost[] = [
       {
         type: "ul",
         items: [
-          "Puls Analytics: €9.00 per month or €90.00 per year per website (live view, analytics, sources and referrers, notifications).",
-          "Puls Pro: €19.00 per month or €190.00 per year per website (everything in Analytics + chat widget, file sharing and email alerts).",
+          "Puls Analytics: free, per website (live view, analytics, sources and referrers, notifications).",
+          "Puls Pro: €9.00 per month or €90.00 per year per website (everything in Analytics + chat widget, file sharing and email alerts).",
           "14-day free trial, no obligation. Annual billing gives you two months free.",
           "Setup is included for our clients, €50.00 one-off for others.",
         ],

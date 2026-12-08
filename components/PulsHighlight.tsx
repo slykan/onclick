@@ -20,10 +20,10 @@ const copy = {
     month: "/ mj",
     yearly: (y: string) => `ili ${y} godišnje`,
     plans: [
-      { name: "Puls Statistika", price: "9 €", year: "90 €", items: ["Posjetitelji uživo", "Statistika i izvori", "Push obavijesti"] },
-      { name: "Puls Pro", price: "19 €", year: "190 €", items: ["Sve iz Statistike", "Chat widget na stranici", "Slanje datoteka, e-mail odgovori"], hot: "Najpopularnije" },
+      { name: "Puls Statistika", price: "0 €", month: "zauvijek", sub: "po web stranici · bez kartice i obveze", items: ["Posjetitelji uživo", "Statistika i izvori", "Push obavijesti"] },
+      { name: "Puls Pro", price: "9 €", year: "90 €", items: ["Sve iz Statistike", "Chat widget na stranici", "Slanje datoteka, e-mail odgovori"], hot: "Najpopularnije" },
     ],
-    trial: "14 dana besplatne probe, bez obveze.",
+    trial: "Statistika je besplatna, a Pro možete probati 14 dana bez obveze.",
     ctaTry: "Isprobaj besplatno",
     ctaMore: "Detalji i cjenik",
     ctaOpen: "Otvori Puls",
@@ -46,10 +46,10 @@ const copy = {
     month: "/ mo",
     yearly: (y: string) => `or ${y} yearly`,
     plans: [
-      { name: "Puls Analytics", price: "€9", year: "€90", items: ["Live visitors", "Analytics and sources", "Push notifications"] },
-      { name: "Puls Pro", price: "€19", year: "€190", items: ["Everything in Analytics", "Chat widget on your site", "File sharing, e-mail replies"], hot: "Most popular" },
+      { name: "Puls Analytics", price: "€0", month: "forever", sub: "per website · no card, no commitment", items: ["Live visitors", "Analytics and sources", "Push notifications"] },
+      { name: "Puls Pro", price: "€9", year: "€90", items: ["Everything in Analytics", "Chat widget on your site", "File sharing, e-mail replies"], hot: "Most popular" },
     ],
-    trial: "14-day free trial, no commitment.",
+    trial: "Analytics is free, and you can try Pro for 14 days with no commitment.",
     ctaTry: "Try it free",
     ctaMore: "Details and pricing",
     ctaOpen: "Open Puls",
@@ -124,10 +124,10 @@ export function PulsHighlight({ locale = "hr" }: { locale?: Locale }) {
               <p className="text-sm font-semibold text-white/80">{p.name}</p>
               <p className="mt-2 flex items-baseline gap-1.5">
                 <span className="text-4xl font-semibold tracking-tight">{p.price}</span>
-                <span className="text-sm text-white/55">{t.month}</span>
+                <span className="text-sm text-white/55">{p.month ?? t.month}</span>
               </p>
               <p className="mt-1 text-xs text-white/45">
-                {t.perSite} · {t.yearly(p.year)}
+                {p.sub ?? `${t.perSite} · ${t.yearly(p.year ?? "")}`}
               </p>
               <ul className="mt-5 space-y-2">
                 {p.items.map((i) => (
