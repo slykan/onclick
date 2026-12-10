@@ -1336,7 +1336,7 @@ export const newsPosts: NewsPost[] = [
         type: "cta",
         text: "Is your site slow or failing Core Web Vitals? We'll analyse it, speed it up and sort out the SEO – without losing your content or the rankings you already have.",
         label: "See SEO and optimisation",
-        href: "/en/usluge#seo",
+        href: "/en/seo",
       },
     ],
   },

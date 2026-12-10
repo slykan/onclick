@@ -1417,7 +1417,7 @@ export const newsPosts: NewsPost[] = [
         type: "cta",
         text: "Vaša stranica je spora ili ne prolazi Core Web Vitals? Napravit ćemo analizu, ubrzati stranicu i srediti SEO – bez gubitka sadržaja i pozicija koje već imate.",
         label: "Pogledajte SEO i optimizaciju",
-        href: "/usluge#seo",
+        href: "/seo",
       },
     ],
   },

@@ -4,12 +4,18 @@ import { PageHero } from "./PageHero";
 import { SeoIzvjestaj } from "./SeoIzvjestaj";
 import { SeoPaketi } from "./SeoPaketi";
 import type { Locale } from "@/lib/i18n";
+import { seoPaketi } from "@/lib/seo-paketi";
 
 const copy = {
   hr: {
     eyebrow: "SEO i Google oglasi",
-    title: "Neka vas kupci nađu na Googleu",
-    lead: "Pregledamo vaš web, popravimo što ga koči i po želji vodimo Google oglase. Rezultate vidite crno na bijelo.",
+    title: "SEO optimizacija i Google oglašavanje",
+    lead: "Neka vas kupci nađu na Googleu. Pregledamo vaš web, popravimo što ga koči i vodimo Google oglase, za tvrtke i obrte u Osijeku i cijeloj Hrvatskoj.",
+    sto: "Što je SEO optimizacija?",
+    stoTekst: [
+      "SEO optimizacija je dorada web stranice da je Google bolje razumije i prikaže više kad netko traži ono što nudite. U to ulaze brzina, naslovi i opisi, tekstovi, slike i poveznice.",
+      "Google oglašavanje je plaćeni put do istog cilja: vaš oglas stoji iznad običnih rezultata, a plaćate samo kad netko klikne.",
+    ],
     dobijete: "Što dobijete",
     stavke: [
       ["Ocjena weba od 0 do 100", "Popis grešaka, zašto su važne i što s njima."],
@@ -17,7 +23,7 @@ const copy = {
       ["Dnevnik radova", "Vidite što smo i kada napravili."],
       ["Izvještaj svaki mjesec", "Na e-mail, s PDF-om."],
     ],
-    paketi: "Paketi i cijene",
+    paketi: "SEO usluge i cijene",
     paketiLead: "Uzmite samo ono što vam treba. Upit vas ne obvezuje.",
     kako: "Kako ide suradnja",
     koraci: [
@@ -28,9 +34,13 @@ const copy = {
     ],
     pitanja: "Česta pitanja",
     faq: [
+      ["Koliko košta SEO optimizacija?", "Jednokratni popravak grešaka je 150 € za web do 100 stranica, praćenje je 19 € mjesečno, a održavanje od 150 € mjesečno. Za veće webove radimo ponudu."],
+      ["Koliko košta Google oglašavanje?", "Postavljanje kampanje je 150 € jednokratno, a vođenje 100 € mjesečno. Klikove plaćate izravno Googleu i sami odredite koliko mjesečno želite potrošiti."],
+      ["Kada se vide rezultati SEO-a?", "Obično nakon nekoliko mjeseci, jer Google treba vremena da ponovno pregleda stranice. Oglasi donose posjete čim kampanja krene."],
+      ["Kako dodati tvrtku na Google i Google karte?", "Besplatno, preko Google poslovnog profila: prijavite se na business.google.com, upišete podatke o tvrtki i potvrdite da je vaša. Ako zapne, pomoći ćemo."],
       ["Možete li jamčiti prvo mjesto na Googleu?", "Ne. To ne može nitko, jer o poretku odlučuje Google. Možemo ukloniti greške, poboljšati tekstove i pokazati vam kako se pozicije mijenjaju."],
       ["Koja je razlika između SEO-a i Google oglasa?", "SEO radi polako, ali klikove ne plaćate. Oglasi vas prikažu čim kampanja krene, a svaki klik plaćate Googleu. Najbolje rade zajedno."],
-      ["Što je uključeno u 100 € za oglase?", "Naš rad: praćenje i podešavanje kampanje svaki mjesec. Organizacija i postavljanje su 150 € jednokratno. Klikove plaćate izravno Googleu i sami odredite koliko."],
+      ["Što je uključeno u 100 € za oglase?", "Naš rad: praćenje i podešavanje kampanje svaki mjesec, od ključnih riječi do tekstova oglasa."],
       ["Moram li imati Puls?", "Za rezultate i izvještaje da. Puls Statistika je besplatna, a postavljamo je mi."],
       ["Web mi niste radili vi. Možete li ipak pomoći?", "Da. Radimo na WordPressu, Joomli, webshopovima i stranicama po mjeri."],
     ],
@@ -39,8 +49,13 @@ const copy = {
   },
   en: {
     eyebrow: "SEO & Google Ads",
-    title: "Help customers find you on Google",
-    lead: "We check your website, fix what holds it back and, if you like, run your Google Ads. You see the results in plain numbers.",
+    title: "SEO optimization and Google Ads",
+    lead: "Help customers find you on Google. We check your website, fix what holds it back and run your Google Ads, for businesses in Osijek and across Croatia.",
+    sto: "What is SEO optimization?",
+    stoTekst: [
+      "SEO optimization improves a website so that Google understands it better and shows it higher when someone searches for what you offer. It covers speed, titles and descriptions, content, images and links.",
+      "Google Ads is the paid way to the same goal: your ad appears above the regular results and you pay only when someone clicks.",
+    ],
     dobijete: "What you get",
     stavke: [
       ["Website score from 0 to 100", "A list of issues, why they matter and what to do."],
@@ -48,7 +63,7 @@ const copy = {
       ["Work log", "See what we did and when."],
       ["A report every month", "By e-mail, with a PDF."],
     ],
-    paketi: "Packages and prices",
+    paketi: "SEO services and prices",
     paketiLead: "Take only what you need. A request is not binding.",
     kako: "How it works",
     koraci: [
@@ -59,9 +74,12 @@ const copy = {
     ],
     pitanja: "Frequently asked questions",
     faq: [
+      ["How much does SEO cost?", "One-time error fixing is €150 for a website of up to 100 pages, tracking is €19 per month and maintenance starts at €150 per month. Larger websites get a custom quote."],
+      ["How much does Google advertising cost?", "Campaign setup is a one-time €150 and management is €100 per month. You pay for clicks directly to Google and decide how much to spend each month."],
+      ["When will I see SEO results?", "Usually after a few months, because Google needs time to revisit the pages. Ads bring visits as soon as the campaign starts."],
       ["Can you guarantee first place on Google?", "No. Nobody can, because Google decides the order. We can remove errors, improve your content and show you how your rankings change."],
       ["What is the difference between SEO and Google Ads?", "SEO works slowly, but you do not pay for clicks. Ads show you as soon as the campaign starts, and you pay Google for every click. They work best together."],
-      ["What does the €100 for ads include?", "Our work: monitoring and adjusting the campaign every month. Planning and setup is a one-time €150. You pay for clicks directly to Google and decide how much."],
+      ["What does the €100 for ads include?", "Our work: monitoring and adjusting the campaign every month, from keywords to ad copy."],
       ["Do I need Puls?", "For results and reports, yes. Puls Analytics is free and we set it up for you."],
       ["You did not build my website. Can you still help?", "Yes. We work with WordPress, Joomla, webshops and custom websites."],
     ],
@@ -73,9 +91,49 @@ const copy = {
 /** Stranica /seo (HR i EN). */
 export function SeoStranica({ locale = "hr" }: { locale?: Locale }) {
   const t = copy[locale];
+  const url = `https://www.on-click.hr${locale === "en" ? "/en" : ""}/seo`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#usluga`,
+        name: t.title,
+        description: t.lead,
+        url,
+        serviceType: ["SEO", "Google Ads"],
+        areaServed: { "@type": "Country", name: "Hrvatska" },
+        provider: {
+          "@type": "ProfessionalService",
+          name: "On-Click",
+          url: "https://www.on-click.hr",
+          email: "info@on-click.hr",
+          telephone: "+385989876697",
+          image: "https://www.on-click.hr/images/logo.png",
+          address: { "@type": "PostalAddress", streetAddress: "Ilirska 27", addressLocality: "Osijek", postalCode: "31000", addressCountry: "HR" },
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: t.paketi,
+          itemListElement: seoPaketi[locale].map((p) => ({
+            "@type": "Offer",
+            name: p.naziv,
+            description: p.stavke.join(", "),
+            price: p.iznos.replace(",", "."),
+            priceCurrency: "EUR",
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: t.faq.map(([pitanje, odgovor]) => ({ "@type": "Question", name: pitanje, acceptedAnswer: { "@type": "Answer", text: odgovor } })),
+      },
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <PageHero eyebrow={t.eyebrow} title={t.title} description={t.lead} />
 
       <section id="paketi" className="scroll-mt-24 py-16 sm:py-20">
@@ -100,6 +158,15 @@ export function SeoStranica({ locale = "hr" }: { locale?: Locale }) {
             </ul>
           </div>
           <SeoIzvjestaj locale={locale} />
+        </Container>
+      </section>
+
+      <section className="pt-16 sm:pt-20">
+        <Container>
+          <h2 className="text-3xl font-semibold tracking-tight text-ink">{t.sto}</h2>
+          {t.stoTekst.map((p) => (
+            <p key={p} className="mt-4 max-w-3xl text-base leading-relaxed text-ink-light/70">{p}</p>
+          ))}
         </Container>
       </section>
 

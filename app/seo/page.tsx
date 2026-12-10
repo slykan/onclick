@@ -2,8 +2,17 @@ import type { Metadata } from "next";
 import { SeoStranica } from "@/components/SeoStranica";
 
 export const metadata: Metadata = {
-  title: "SEO i Google oglasi: paketi i cijene",
-  description: "SEO optimizacija i vođenje Google oglasa: popravak grešaka 150 €, praćenje 19 € mjesečno, održavanje od 150 €, oglasi 100 € mjesečno.",
+  title: "SEO optimizacija i Google oglašavanje: cijene",
+  description: "SEO optimizacija web stranica i Google oglašavanje za tvrtke u Osijeku i cijeloj Hrvatskoj. Popravak od 150 €, praćenje 19 € mjesečno, oglasi 100 € mjesečno.",
+  openGraph: {
+    type: "website",
+    locale: "hr_HR",
+    url: "https://www.on-click.hr/seo",
+    siteName: "On-Click",
+    title: "SEO optimizacija i Google oglašavanje: cijene",
+    description: "SEO optimizacija web stranica i Google oglašavanje za tvrtke u Osijeku i cijeloj Hrvatskoj. Popravak od 150 €, praćenje 19 € mjesečno, oglasi 100 € mjesečno.",
+    images: ["/images/puls-cover.jpg"],
+  },
   alternates: {
     canonical: "https://www.on-click.hr/seo",
     languages: {
