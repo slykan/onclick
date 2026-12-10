@@ -2,6 +2,11 @@
 
 RewriteEngine On
 
+# --- http -> https (Cloudflare javlja izvornu shemu u CF-Visitor; Let's Encrypt provjera ostaje na http) ---
+RewriteCond %{HTTP:CF-Visitor} scheme.{3}http\W
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://www.on-click.hr%{REQUEST_URI} [R=301,L,NE]
+
 # --- Isključi mod_dir automatski redirect /ruta -> /ruta/ ---
 # Next.js 16 export generira i "ruta/" mapu (RSC payload) uz "ruta.html".
 # mod_dir bi inače, prije nego RewriteRule ispod dobije priliku, sam

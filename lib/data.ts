@@ -868,7 +868,6 @@ export const products: Product[] = [
       "Naknada vidljiva na potvrdi narudžbe i računu",
       "Brza instalacija i lako konfiguriranje, bez izmjene core datoteka",
     ],
-    downloadUrl: "/apps/cod_fee_oc2302.ocmod.zip",
     price: "Besplatno",
   },
   {

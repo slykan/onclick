@@ -812,7 +812,6 @@ export const products: Product[] = [
       "Fee visible on the order confirmation and invoice",
       "Quick install and easy configuration, no core file changes",
     ],
-    downloadUrl: "/apps/cod_fee_oc2302.ocmod.zip",
     price: "Free",
   },
   {
