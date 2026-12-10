@@ -263,12 +263,15 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Puls",
     category: "Our product · web + mobile app",
     description:
-      "Our own platform for visitor analytics and live chat. It shows who is on your website right now, where they came from and what they are looking at, and the chat widget lets you reply instantly. It works without cookies, so no cookie banner is needed, and it is added to a website with a single line of code.",
+      "Our own platform for visitor analytics, live chat and SEO. It shows who is on your website right now, where they came from and what they are looking at, and the chat widget lets you reply instantly. The SEO module checks how ready your site is for Google and tracks its progress there. Tracking works without cookies, so no cookie banner is needed, and it is added to a website with a single line of code.",
     highlights: [
       "Live view: who is on the site, where they came from, what they see",
       "Daily, weekly and monthly stats, sources and referrers",
       "Chat widget in your brand colour, replies from Puls and by email",
       "Push notifications and sound for every new visit and message",
+      "SEO audit: a score out of 100 and a list of what to fix",
+      "Google rankings, clicks and the terms people search for",
+      "Monthly SEO report by email and Google Ads suggestions",
       "No cookies or cookie banner, one line of code to install",
     ],
     url: "https://puls.on-click.hr",
