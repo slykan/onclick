@@ -6,6 +6,7 @@ export const dynamic = "force-static";
 const pagePaths = [
   "",
   "/usluge",
+  "/seo",
   "/o-nama",
   "/portfolio",
   "/proizvodi",

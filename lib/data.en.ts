@@ -39,10 +39,12 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Puls Analytics", desc: "Live visitors, analytics, push alerts", price: "free", href: "/en/proizvodi" },
       { label: "Puls Pro", desc: "Analytics + chat with visitors", price: "€9 / mo", href: "/en/proizvodi" },
+      { label: "Puls SEO", desc: "Google rankings and a monthly report", price: "€19 / mo", href: "/en/seo" },
       { label: "Try Puls PRO free for 14 days", href: "/en/narudzba?proizvod=puls-pro", highlight: true },
       { label: "Log in to Puls", href: "https://puls.on-click.hr", external: true },
     ],
   },
+  { label: "SEO", href: "/en/seo" },
   { label: "About", href: "/en/o-nama" },
   { label: "Portfolio", href: "/en/portfolio" },
   { label: "Products", href: "/en/proizvodi" },
@@ -118,14 +120,16 @@ export const services: Service[] = [
   {
     slug: "seo",
     icon: "chart",
-    title: "SEO & Optimization",
+    title: "SEO & Google Ads",
     description:
-      "On-page SEO, analysis and optimization for better search engine rankings.",
+      "SEO analysis and optimization for better Google rankings, and Google Ads management.",
     details: [
       "Technical SEO analysis and optimization",
       "Content and keyword optimization",
       "Rank tracking and reporting",
+      "Google Ads planning, setup and management",
     ],
+    link: { href: "/en/seo", label: "Packages and prices" },
   },
   {
     slug: "puls",

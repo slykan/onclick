@@ -72,7 +72,7 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
           {desktopNavItems.map((item) =>
             item.children ? (
               <div key={item.href} className="group relative">

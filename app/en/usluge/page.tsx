@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
@@ -65,6 +66,11 @@ export default function UslugePageEn() {
                     </li>
                   ))}
                 </ul>
+                {service.link && (
+                  <Link href={service.link.href} className="mt-4 inline-block text-sm font-semibold text-brand-green-dark hover:text-ink">
+                    {service.link.label} →
+                  </Link>
+                )}
               </div>
             </div>
           ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Mail, Phone, MapPin, Send, Check, AlertCircle } from "lucide-react";
 import { Container } from "./Container";
 import { RotatingMesh } from "./RotatingMesh";
@@ -15,6 +15,13 @@ export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const site = locale === "en" ? siteEn : siteHr;
   const t = i18n[locale];
+  const naslovRef = useRef<HTMLInputElement>(null);
+
+  // /kontakt?tema=Popravak grešaka → naslov poruke je već upisan
+  useEffect(() => {
+    const tema = new URLSearchParams(window.location.search).get("tema");
+    if (tema && naslovRef.current && !naslovRef.current.value) naslovRef.current.value = tema.slice(0, 100);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -169,6 +176,7 @@ export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
                   {t.formSubject}
                 </label>
                 <input
+                  ref={naslovRef}
                   id="contact-subject"
                   name="_subject"
                   required

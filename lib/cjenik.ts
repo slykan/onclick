@@ -1,4 +1,5 @@
 import { products, hostingPlans, maintenancePlans } from "@/lib/data";
+import { seoCjenik } from "@/lib/seo-paketi";
 
 /**
  * Converts a price string like "100,00 €", "od 990 €" or "Besplatno" into the
@@ -80,6 +81,7 @@ export function generateUslugeCsv(): string {
     const price = toNumericPrice(plan.price);
     if (price !== null) rows.push(csvRow([plan.csvName, price, "NE", "", price]));
   }
+  for (const [naziv, price] of seoCjenik) rows.push(csvRow([naziv, price, "NE", "", price]));
 
   return BOM + [header, ...rows].join("\r\n") + "\r\n";
 }

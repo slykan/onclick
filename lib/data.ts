@@ -33,10 +33,12 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Puls Statistika", desc: "Posjetitelji uživo, statistika, push obavijesti", price: "besplatno", href: "/proizvodi" },
       { label: "Puls Pro", desc: "Statistika + chat s posjetiteljima", price: "9 € / mj", href: "/proizvodi" },
+      { label: "Puls SEO", desc: "Pozicije na Googleu i mjesečni izvještaj", price: "19 € / mj", href: "/seo" },
       { label: "Isprobaj Puls PRO 14 dana besplatno", href: "/narudzba?proizvod=puls-pro", highlight: true },
       { label: "Prijava u Puls", href: "https://puls.on-click.hr", external: true },
     ],
   },
+  { label: "SEO", href: "/seo" },
   { label: "O nama", href: "/o-nama" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Proizvodi", href: "/proizvodi" },
@@ -50,6 +52,7 @@ export type Service = {
   title: string;
   description: string;
   details: string[];
+  link?: { href: string; label: string };
 };
 
 export const services: Service[] = [
@@ -120,14 +123,16 @@ export const services: Service[] = [
   {
     slug: "seo",
     icon: "chart",
-    title: "SEO i optimizacija",
+    title: "SEO i Google oglasi",
     description:
-      "On-page SEO, analiza i optimizacija stranice za bolje pozicije na tražilicama.",
+      "SEO analiza i optimizacija za bolje pozicije na Googleu te vođenje Google oglasa.",
     details: [
       "Tehnička SEO analiza i optimizacija",
       "Optimizacija sadržaja i ključnih riječi",
       "Praćenje pozicija i izvještavanje",
+      "Organizacija, postavljanje i vođenje Google oglasa",
     ],
+    link: { href: "/seo", label: "Paketi i cijene" },
   },
   {
     slug: "puls",
