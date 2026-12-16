@@ -29,8 +29,8 @@ const VRSTE: Record<Locale, { kljuc: Vrsta; naziv: string; opis: string }[]> = {
   ],
 };
 const TEKST = {
-  hr: { podrskaNaslov: "Već ste naš klijent?", podrskaTekst: "Ne radi web, mail ili server? Prijavite problem kroz Podršku – dobivate broj upita i pratite rješavanje.", podrskaGumb: "Prijavi problem – Podrška", vrsta: "Vrsta upita", detalj: "Odaberite", jednokratno: "Jednokratno (plaća se utrošeno vrijeme)", godisnje: "Godišnje održavanje (ugovor 12 mj.)", paket: "Paket hostinga", nisamSiguran: "Nisam siguran – trebam savjet" },
-  en: { podrskaNaslov: "Already our client?", podrskaTekst: "Website, mail or server not working? Report it through Support – you get a ticket number and can follow the fix.", podrskaGumb: "Report an issue – Support", vrsta: "Type of enquiry", detalj: "Choose", jednokratno: "One-off (pay for time spent)", godisnje: "Yearly maintenance (12-month contract)", paket: "Hosting plan", nisamSiguran: "Not sure – I need advice" },
+  hr: { podrskaNaslov: "Već ste naš klijent?", podrskaTekst: "Ne radi web, mail ili server? Prijavite problem kroz Podršku – dobivate broj upita i pratite rješavanje.", podrskaGumb: "Prijavi problem – Podrška", vrsta: "Vrsta upita", detalj: "Odaberite", jednokratno: "Jednokratno (plaća se utrošeno vrijeme)", godisnje: "Godišnje održavanje (ugovor 12 mj.)", paket: "Paket hostinga", domena: "Domena (ako je imate)", domenaPrimjer: "npr. mojafirma.hr – prazno ako je još nemate", nisamSiguran: "Nisam siguran – trebam savjet" },
+  en: { podrskaNaslov: "Already our client?", podrskaTekst: "Website, mail or server not working? Report it through Support – you get a ticket number and can follow the fix.", podrskaGumb: "Report an issue – Support", vrsta: "Type of enquiry", detalj: "Choose", jednokratno: "One-off (pay for time spent)", godisnje: "Yearly maintenance (12-month contract)", paket: "Hosting plan", domena: "Domain (if you have one)", domenaPrimjer: "e.g. mycompany.com – leave empty if you have none yet", nisamSiguran: "Not sure – I need advice" },
 };
 
 export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
@@ -71,7 +71,8 @@ export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
     const form = e.currentTarget;
     const podaci = new FormData(form);
     // vrsta upita u naslovu maila, npr. "[Hosting – Pro 50 GB – 200 €] Selidba weba"
-    const oznaka = [vrste.find((x) => x.kljuc === vrsta)?.naziv, detalj].filter(Boolean).join(" – ");
+    const domena = vrsta === "hosting" ? String(podaci.get("domena") ?? "").trim() : "";
+    const oznaka = [vrste.find((x) => x.kljuc === vrsta)?.naziv, detalj, domena].filter(Boolean).join(" – ");
     if (oznaka) podaci.set("_subject", `[${oznaka}] ${podaci.get("_subject") ?? ""}`);
 
     try {
@@ -283,6 +284,25 @@ export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
                       <option key={d} value={d}>{d}</option>
                     ))}
                   </select>
+                </div>
+              )}
+
+              {vrsta === "hosting" && (
+                <div>
+                  <label
+                    htmlFor="contact-domena"
+                    className="font-mono text-xs uppercase tracking-widest text-ink-light/60"
+                  >
+                    {tx.domena}
+                  </label>
+                  <input
+                    id="contact-domena"
+                    name="domena"
+                    maxLength={190}
+                    autoComplete="url"
+                    placeholder={tx.domenaPrimjer}
+                    className="mt-1.5 w-full rounded-none border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                  />
                 </div>
               )}
 
