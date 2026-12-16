@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, LifeBuoy } from "lucide-react";
 import { Container } from "./Container";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "./SocialIcons";
 import { services as servicesHr, platforms as platformsHr, site as siteHr } from "@/lib/data";
@@ -15,6 +15,7 @@ const strings = {
     services: "Usluge",
     platforms: "Platforme",
     contact: "Kontakt",
+    support: "Podrška / prijava problema",
     rights: "Sva prava pridržana.",
     tagline: "Izrada web stranica i IT podrška",
     cjenikProizvoda: "Cjenik proizvoda (CSV)",
@@ -24,6 +25,7 @@ const strings = {
     services: "Services",
     platforms: "Platforms",
     contact: "Contact",
+    support: "Support / report a problem",
     rights: "All rights reserved.",
     tagline: "Web design and IT support",
     cjenikProizvoda: "Product price list (CSV)",
@@ -126,6 +128,13 @@ export function Footer() {
               <Mail className="h-4 w-4 shrink-0 text-brand-green" />
               <a href={`mailto:${site.email}`} className="hover:text-brand-green">
                 {site.email}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <LifeBuoy className="h-4 w-4 shrink-0 text-brand-green" />
+              {/* obični <a>: /podrska je Laravel, ne Next stranica */}
+              <a href="/podrska" className="hover:text-brand-green">
+                {t.support}
               </a>
             </li>
             <li className="flex items-center gap-2">
