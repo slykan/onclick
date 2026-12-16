@@ -64,7 +64,7 @@ export function CijeneSekcije() {
                 ))}
               </ul>
               <Link
-                href="/kontakt"
+                href="/kontakt?vrsta=ponuda"
                 className={`mt-8 inline-flex items-center justify-center rounded-none px-5 py-3 text-sm font-semibold transition-colors ${
                   plan.highlighted
                     ? "bg-brand-green text-ink hover:bg-brand-green-dark hover:text-white"
@@ -108,7 +108,7 @@ export function CijeneSekcije() {
               <p className="text-sm font-medium text-ink/70">Cijena</p>
               <p className="text-3xl font-semibold">Po dogovoru</p>
               <Link
-                href="/kontakt"
+                href="/kontakt?vrsta=ponuda"
                 className="mt-4 inline-flex items-center justify-center rounded-none bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-light"
               >
                 Razgovarajmo o projektu
@@ -182,7 +182,7 @@ export function CijeneSekcije() {
           </div>
           <MaintenancePlans
             plans={maintenancePlans}
-            labels={{ anchorPrice: "Sidrena cijena", cta: "Dogovorimo održavanje", contactHref: "/kontakt", order: "Naruči", orderHref: "/narudzba?proizvod=" }}
+            labels={{ anchorPrice: "Sidrena cijena", cta: "Dogovorimo održavanje", contactHref: "/kontakt?vrsta=odrzavanje", order: "Naruči", orderHref: "/narudzba?proizvod=" }}
           />
         </Container>
       </section>

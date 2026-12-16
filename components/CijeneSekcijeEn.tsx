@@ -64,7 +64,7 @@ export function CijeneSekcijeEn() {
                 ))}
               </ul>
               <Link
-                href="/en/kontakt"
+                href="/en/kontakt?vrsta=ponuda"
                 className={`mt-8 inline-flex items-center justify-center rounded-none px-5 py-3 text-sm font-semibold transition-colors ${
                   plan.highlighted
                     ? "bg-brand-green text-ink hover:bg-brand-green-dark hover:text-white"
@@ -108,7 +108,7 @@ export function CijeneSekcijeEn() {
               <p className="text-sm font-medium text-ink/70">Price</p>
               <p className="text-3xl font-semibold">On request</p>
               <Link
-                href="/en/kontakt"
+                href="/en/kontakt?vrsta=ponuda"
                 className="mt-4 inline-flex items-center justify-center rounded-none bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-light"
               >
                 Let&apos;s talk about your project
@@ -182,7 +182,7 @@ export function CijeneSekcijeEn() {
           </div>
           <MaintenancePlans
             plans={maintenancePlans}
-            labels={{ anchorPrice: "Anchor price", cta: "Let's set up maintenance", contactHref: "/en/kontakt", order: "Order", orderHref: "/en/narudzba?proizvod=" }}
+            labels={{ anchorPrice: "Anchor price", cta: "Let's set up maintenance", contactHref: "/en/kontakt?vrsta=odrzavanje", order: "Order", orderHref: "/en/narudzba?proizvod=" }}
           />
         </Container>
       </section>

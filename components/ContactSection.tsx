@@ -1,42 +1,90 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Mail, Phone, MapPin, Send, Check, AlertCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Check, AlertCircle, LifeBuoy, ArrowRight } from "lucide-react";
 import { Container } from "./Container";
 import { RotatingMesh } from "./RotatingMesh";
 import { meshPoints, meshEdges, cubePoints, cubeEdges } from "@/lib/shapes3d";
-import { site as siteHr } from "@/lib/data";
-import { site as siteEn } from "@/lib/data.en";
+import { site as siteHr, hostingPlans as hostingHr } from "@/lib/data";
+import { site as siteEn, hostingPlans as hostingEn } from "@/lib/data.en";
 import { i18n, type Locale } from "@/lib/i18n";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mzdnorvb";
+
+type Vrsta = "odrzavanje" | "hosting" | "ponuda" | "opce";
+
+// Vrsta upita (?vrsta=odrzavanje|hosting|ponuda|opce, za hosting i ?paket=hosting-pro)
+const VRSTE: Record<Locale, { kljuc: Vrsta; naziv: string; opis: string }[]> = {
+  hr: [
+    { kljuc: "odrzavanje", naziv: "Održavanje", opis: "Jednokratno ili godišnje" },
+    { kljuc: "hosting", naziv: "Hosting", opis: "Paketi hostinga i maila" },
+    { kljuc: "ponuda", naziv: "Upit za ponudu", opis: "Web, webshop, aplikacija, SEO" },
+    { kljuc: "opce", naziv: "Opća pitanja", opis: "Sve ostalo" },
+  ],
+  en: [
+    { kljuc: "odrzavanje", naziv: "Maintenance", opis: "One-off or yearly" },
+    { kljuc: "hosting", naziv: "Hosting", opis: "Hosting and mail plans" },
+    { kljuc: "ponuda", naziv: "Request a quote", opis: "Website, webshop, app, SEO" },
+    { kljuc: "opce", naziv: "General question", opis: "Anything else" },
+  ],
+};
+const TEKST = {
+  hr: { podrskaNaslov: "Već ste naš klijent?", podrskaTekst: "Ne radi web, mail ili server? Prijavite problem kroz Podršku – dobivate broj upita i pratite rješavanje.", podrskaGumb: "Prijavi problem – Podrška", vrsta: "Vrsta upita", detalj: "Odaberite", jednokratno: "Jednokratno (plaća se utrošeno vrijeme)", godisnje: "Godišnje održavanje (ugovor 12 mj.)", paket: "Paket hostinga", nisamSiguran: "Nisam siguran – trebam savjet" },
+  en: { podrskaNaslov: "Already our client?", podrskaTekst: "Website, mail or server not working? Report it through Support – you get a ticket number and can follow the fix.", podrskaGumb: "Report an issue – Support", vrsta: "Type of enquiry", detalj: "Choose", jednokratno: "One-off (pay for time spent)", godisnje: "Yearly maintenance (12-month contract)", paket: "Hosting plan", nisamSiguran: "Not sure – I need advice" },
+};
 
 export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const site = locale === "en" ? siteEn : siteHr;
   const t = i18n[locale];
   const naslovRef = useRef<HTMLInputElement>(null);
+  const vrste = VRSTE[locale];
+  const tx = TEKST[locale];
+  const paketi = locale === "en" ? hostingEn : hostingHr;
+  const [vrsta, setVrsta] = useState<Vrsta | "">("");
+  const [detalj, setDetalj] = useState("");
 
-  // /kontakt?tema=Popravak grešaka → naslov poruke je već upisan
+  // /kontakt?tema=Popravak grešaka → naslov poruke je već upisan; ?vrsta= i ?paket= unaprijed odaberu vrstu upita
   useEffect(() => {
-    const tema = new URLSearchParams(window.location.search).get("tema");
+    const q = new URLSearchParams(window.location.search);
+    const tema = q.get("tema");
     if (tema && naslovRef.current && !naslovRef.current.value) naslovRef.current.value = tema.slice(0, 100);
-  }, []);
+    const v = q.get("vrsta") as Vrsta | null;
+    if (v && VRSTE.hr.some((x) => x.kljuc === v)) setVrsta(v);
+    const p = q.get("paket");
+    if (p) {
+      const plan = paketi.find((x) => x.slug === p);
+      if (plan) { setVrsta("hosting"); setDetalj(`${plan.name} – ${plan.price}`); }
+    }
+    if (v === "odrzavanje" && q.get("detalj") === "godisnje") setDetalj(TEKST[locale].godisnje);
+    if (v === "odrzavanje" && q.get("detalj") === "jednokratno") setDetalj(TEKST[locale].jednokratno);
+  }, [paketi, locale]);
+
+  const detalji =
+    vrsta === "odrzavanje" ? [tx.jednokratno, tx.godisnje]
+    : vrsta === "hosting" ? [...paketi.map((p) => `${p.name} – ${p.price}`), tx.nisamSiguran]
+    : [];
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     const form = e.currentTarget;
+    const podaci = new FormData(form);
+    // vrsta upita u naslovu maila, npr. "[Hosting – Pro 50 GB – 200 €] Selidba weba"
+    const oznaka = [vrste.find((x) => x.kljuc === vrsta)?.naziv, detalj].filter(Boolean).join(" – ");
+    if (oznaka) podaci.set("_subject", `[${oznaka}] ${podaci.get("_subject") ?? ""}`);
 
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
-        body: new FormData(form),
+        body: podaci,
         headers: { Accept: "application/json" },
       });
       if (res.ok) {
         setStatus("sent");
         form.reset();
+        setVrsta("");
+        setDetalj("");
       } else {
         setStatus("error");
       }
@@ -112,6 +160,22 @@ export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
               </div>
             </li>
           </ul>
+
+          {/* Postojeći klijenti: prijava problema ide u Podršku (ticketi), ne kroz ovaj obrazac */}
+          <div className="mt-8 border-l-4 border-brand-green bg-paper p-5">
+            <p className="flex items-center gap-2 font-semibold text-ink">
+              <LifeBuoy className="h-5 w-5 text-brand-green-dark" />
+              {tx.podrskaNaslov}
+            </p>
+            <p className="mt-1.5 text-sm text-ink-light/70">{tx.podrskaTekst}</p>
+            <a
+              href="/podrska"
+              className="mt-4 inline-flex items-center gap-2 rounded-none bg-brand-green px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-green-dark hover:text-white"
+            >
+              {tx.podrskaGumb}
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
         <div className="rounded-none border border-line bg-paper p-6 sm:p-8 lg:col-span-3">
@@ -167,6 +231,60 @@ export function ContactSection({ locale = "hr" }: { locale?: Locale }) {
                   />
                 </div>
               </div>
+
+              <fieldset>
+                <legend className="font-mono text-xs uppercase tracking-widest text-ink-light/60">
+                  {tx.vrsta}
+                </legend>
+                <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {vrste.map((v) => (
+                    <label
+                      key={v.kljuc}
+                      className={`flex cursor-pointer items-start gap-3 border px-4 py-3 text-sm transition-colors ${
+                        vrsta === v.kljuc ? "border-ink bg-muted" : "border-line hover:border-ink/40"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="vrsta"
+                        value={v.naziv}
+                        required
+                        checked={vrsta === v.kljuc}
+                        onChange={() => { setVrsta(v.kljuc); setDetalj(""); }}
+                        className="mt-1 accent-[#5f9430]"
+                      />
+                      <span>
+                        <span className="block font-semibold text-ink">{v.naziv}</span>
+                        <span className="block text-xs text-ink-light/60">{v.opis}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              {detalji.length > 0 && (
+                <div>
+                  <label
+                    htmlFor="contact-detalj"
+                    className="font-mono text-xs uppercase tracking-widest text-ink-light/60"
+                  >
+                    {vrsta === "hosting" ? tx.paket : tx.vrsta}
+                  </label>
+                  <select
+                    id="contact-detalj"
+                    name="detalj"
+                    required
+                    value={detalj}
+                    onChange={(e) => setDetalj(e.target.value)}
+                    className="mt-1.5 w-full rounded-none border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                  >
+                    <option value="" disabled>{tx.detalj}…</option>
+                    {detalji.map((d) => (
+                      <option key={d} value={d}>{d}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div>
                 <label
