@@ -54,8 +54,8 @@ export function Header() {
   }, [locale]);
 
   const desktopNavItems = navItems.filter((item) => item.href !== homeHref);
-  const panelHref = "https://vps.on-click.hr:8083/";
-  const panelLabel = locale === "en" ? "Client panel" : "Korisnički panel";
+  const panelHref = "/podrska";
+  const panelLabel = locale === "en" ? "Support" : "Podrška";
 
   return (
     <>
@@ -119,8 +119,6 @@ export function Header() {
 
           <a
             href={panelHref}
-            target="_blank"
-            rel="noopener"
             aria-label={panelLabel}
             title={panelLabel}
             className="hidden h-10 w-10 items-center justify-center text-ink-light transition-colors hover:text-ink sm:inline-flex"
@@ -221,8 +219,6 @@ export function Header() {
 
             <a
               href={panelHref}
-              target="_blank"
-              rel="noopener"
               onClick={() => setMobileOpen(false)}
               className="mt-4 inline-flex items-center gap-2 px-3 text-sm font-medium text-ink-light hover:text-ink"
             >
