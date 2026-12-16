@@ -56,6 +56,7 @@ export function Header() {
   const desktopNavItems = navItems.filter((item) => item.href !== homeHref);
   const panelHref = "/podrska";
   const panelLabel = locale === "en" ? "Support" : "Podrška";
+  const hestiaHref = "https://vps.on-click.hr:8083/";
 
   return (
     <>
@@ -117,14 +118,25 @@ export function Header() {
             <span className={locale === "en" ? "text-ink" : "hover:text-ink"}>EN</span>
           </Link>
 
-          <a
-            href={panelHref}
-            aria-label={panelLabel}
-            title={panelLabel}
-            className="hidden h-10 w-10 items-center justify-center text-ink-light transition-colors hover:text-ink sm:inline-flex"
-          >
-            <CircleUserRound className="h-6 w-6" strokeWidth={1.75} />
-          </a>
+          <div className="group relative hidden sm:block">
+            <a
+              href={panelHref}
+              aria-label={panelLabel}
+              title={panelLabel}
+              className="inline-flex h-10 w-10 items-center justify-center text-ink-light transition-colors hover:text-ink"
+            >
+              <CircleUserRound className="h-6 w-6" strokeWidth={1.75} />
+            </a>
+            <div className="invisible absolute right-0 top-full z-10 w-56 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="border border-line bg-paper p-2 shadow-xl shadow-black/10">
+                {/* obični <a>: /podrska je Laravel, ne Next stranica */}
+                <a href={panelHref} className="flex items-start justify-between gap-3 px-3 py-2.5 text-sm text-ink-light hover:bg-muted hover:text-ink">
+                  {panelLabel}
+                </a>
+                <DropdownLink child={{ label: "OnClick Panel", href: hestiaHref, external: true }} />
+              </div>
+            </div>
+          </div>
 
           <Link
             href={contactHref}
@@ -224,6 +236,16 @@ export function Header() {
             >
               <CircleUserRound className="h-5 w-5" strokeWidth={1.75} />
               {panelLabel}
+            </a>
+            <a
+              href={hestiaHref}
+              target="_blank"
+              rel="noopener"
+              onClick={() => setMobileOpen(false)}
+              className="mt-3 inline-flex items-center gap-2 px-3 text-sm font-medium text-ink-light hover:text-ink"
+            >
+              <span className="inline-block w-5" aria-hidden="true" />
+              OnClick Panel ↗
             </a>
 
             <Link
