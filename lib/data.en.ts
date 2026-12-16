@@ -31,7 +31,15 @@ export const site = {
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/en" },
-  { label: "Services", href: "/en/usluge" },
+  {
+    label: "Services",
+    href: "/en/usluge",
+    children: [
+      { label: "Webshop / website", href: "/en/usluge#web-izrada" },
+      { label: "Hosting / server", href: "/en/usluge#hosting" },
+      { label: "Maintenance", href: "/en/usluge#odrzavanje" },
+        ],
+  },
   {
     label: "Puls",
     href: "/en#puls",

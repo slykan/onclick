@@ -20,7 +20,7 @@ echo "→ npm install + build..."
 npm install
 npm run build
 
-echo "→ sync u public_html (bez diranja invoice/, oldweb/, pzvrbnik/, geotopo/, puls/ i drugih domena)..."
+echo "→ sync u public_html (bez diranja invoice/, oldweb/, pzvrbnik/, geotopo/, puls/, podrska/ i drugih domena)..."
 # invoice, oldweb, pzvrbnik, geotopo, puls su linkovi na druge web domene - nikad ih ne brisati
 rsync -a --delete --chmod=D755,F644 \
   --exclude=invoice \
@@ -31,6 +31,7 @@ rsync -a --delete --chmod=D755,F644 \
   --exclude=pzvrbnik \
   --exclude=geotopo \
   --exclude=puls \
+  --exclude=podrska \
   --exclude=.well-known \
   --exclude=apps \
   "$REPO/out/" "$DEST/"

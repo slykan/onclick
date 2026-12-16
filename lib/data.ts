@@ -25,7 +25,15 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { label: "Naslovnica", href: "/" },
-  { label: "Usluge", href: "/usluge" },
+  {
+    label: "Usluge",
+    href: "/usluge",
+    children: [
+      { label: "Webshop / web stranica", href: "/usluge#web-izrada" },
+      { label: "Hosting / server", href: "/usluge#hosting" },
+      { label: "Održavanje", href: "/usluge#odrzavanje" },
+        ],
+  },
   {
     label: "Puls",
     href: "/#puls",
