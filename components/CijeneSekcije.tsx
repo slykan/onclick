@@ -16,7 +16,7 @@ export function CijeneSekcije() {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section id="cijene-web" className="scroll-mt-24 py-16 sm:py-20">
         <Container className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {pricingPlans.map((plan) => (
             <div
@@ -124,7 +124,7 @@ export function CijeneSekcije() {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-muted py-16 sm:py-20">
+      <section id="cijene-hosting" className="scroll-mt-24 border-t border-line bg-muted py-16 sm:py-20">
         <Container>
           <h2 className="text-center text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Web hosting <span className="text-brand-green-dark">s panelom</span>
@@ -168,7 +168,7 @@ export function CijeneSekcije() {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section id="cijene-odrzavanje" className="scroll-mt-24 py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
