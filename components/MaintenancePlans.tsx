@@ -51,6 +51,9 @@ export function MaintenancePlans({ plans, labels }: { plans: MaintenancePlan[]; 
                 / {plan.unit}
               </span>
             </p>
+            {plan.monthly && (
+              <p className={`mt-0.5 text-xs ${dark ? "text-white/60" : "text-ink-light/70"}`}>({plan.monthly})</p>
+            )}
             <p className={`mt-1 text-xs ${dark ? "text-white/70" : "text-ink"}`}>
               {labels.anchorPrice}: {plan.price}
             </p>

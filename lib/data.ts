@@ -1441,6 +1441,8 @@ export type MaintenancePlan = {
   name: string;
   price: string;
   unit: string;
+  /** Mjesečni iznos, sitno ispod cijene (npr. "83,33 € mjesečno"). */
+  monthly?: string;
   /** Naziv u strojno čitljivom cjeniku (cjenik-usluge.csv). */
   csvName: string;
   tagline: string;
@@ -1455,8 +1457,9 @@ export const maintenancePlans: MaintenancePlan[] = [
   {
     slug: "odrzavanje-godisnje",
     name: "Godišnje održavanje",
-    price: "1.500 €",
+    price: "1.000 €",
     unit: "godišnje",
+    monthly: "83,33 € mjesečno",
     csvName: "Godišnje održavanje (12 mjeseci)",
     tagline: "Stalna briga o vašem webu — ugovor na minimalno 12 mjeseci.",
     features: [
