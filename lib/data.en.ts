@@ -1361,6 +1361,8 @@ export type MaintenancePlan = {
   price: string;
   unit: string;
   monthly?: string;
+  /** Sidrena cijena ako se razlikuje od cijene. */
+  anchorPrice?: string;
   csvName: string;
   tagline: string;
   features: { icon: MaintenanceIcon; text: string; detail?: string }[];
@@ -1376,6 +1378,7 @@ export const maintenancePlans: MaintenancePlan[] = [
     price: "€1,000",
     unit: "per year",
     monthly: "€83.33 per month",
+    anchorPrice: "€1,500",
     csvName: "Annual maintenance (12 months)",
     tagline: "Ongoing care for your website — minimum 12-month contract.",
     features: [
@@ -1396,8 +1399,9 @@ export const maintenancePlans: MaintenancePlan[] = [
   },
   {
     name: "One-off maintenance",
-    price: "€200",
+    price: "€150",
     unit: "per hour",
+    anchorPrice: "€200",
     csvName: "One-off maintenance (1 hour)",
     tagline: "When you need it — you only pay for the time actually spent.",
     features: [

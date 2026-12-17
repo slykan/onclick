@@ -79,7 +79,7 @@ export function generateUslugeCsv(): string {
 
   for (const plan of maintenancePlans) {
     const price = toNumericPrice(plan.price);
-    if (price !== null) rows.push(csvRow([plan.csvName, price, "NE", "", price]));
+    if (price !== null) rows.push(csvRow([plan.csvName, price, "NE", "", toNumericPrice(plan.anchorPrice ?? plan.price) ?? price]));
   }
   for (const [naziv, price] of seoCjenik) rows.push(csvRow([naziv, price, "NE", "", price]));
 
